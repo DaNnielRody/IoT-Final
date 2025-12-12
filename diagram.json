@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "author": "LeviaDan Sad",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 28.8, "left": -81.56, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -162.9, "left": -130.2, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -170.4,
+      "left": 69,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 102, "left": -351.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -42,
+      "left": -322.6,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 51.95,
+      "left": -297.6,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 195.95,
+      "left": -326.4,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "h124.8", "v105.6" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v18.16", "h153.7", "v202.64" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:32", "red", [ "v86.4", "h-211.6", "v124.8" ] ],
+    [ "led2:C", "r1:1", "green", [ "v57.6", "h0.4" ] ],
+    [ "led2:A", "esp:14", "green", [ "v38.4", "h163.2", "v124.8" ] ],
+    [ "r1:2", "esp:GND.2", "green", [ "v201.6", "h325.2", "v-9.6" ] ],
+    [ "led1:C", "r2:1", "red", [ "v57.6", "h0.4" ] ],
+    [ "r2:2", "esp:GND.2", "red", [ "v86.4", "h392.4", "v-230.4", "h-9.6" ] ],
+    [ "led1:A", "esp:13", "red", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
