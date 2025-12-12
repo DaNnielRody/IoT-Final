@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = './build/PF.ino.bin'
+elf = './build/PF.ino.elf'
